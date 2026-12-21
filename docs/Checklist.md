@@ -47,14 +47,14 @@ The documentation language for all projects (and related materials) is English.
 
 - [X] Build args, environment variables, and shell variables follow the naming convention `UPPER_CASE_WITH_UNDERSCORE`.
 - [X] Always use the `{}` notation when you reference a variable to avoid interpretation errors: `${SOME_VAR_VALUE}` instead of `$SOME_VAR_VALUE`.
-- [ ] Configure default values for build args or environment variables, but only where it makes sense.
-- [ ] Critical configuration such as tokens or passwords is not stored in the code repository. Pass it into a container instead, for example via an `.env` file.
+- [X] Configure default values for build args or environment variables, but only where it makes sense.
+- [X] Critical configuration such as tokens or passwords is not stored in the code repository. Pass it into a container instead, for example via an `.env` file.
 
 ## 4. Testing
 
 Before you submit the project, make sure that you have tested the following:
 
-- [ ] WordPress is reachable at the IP address of your cloud VM on port `8080`.
-- [ ] You can log in with the admin user credentials you configured and navigate WordPress.
-- [ ] After a restart of the setup, the configured data is still available and is not deleted or overwritten.
-- [ ] The service containers restart as soon as an error terminates the container.
+- [X] WordPress is reachable at the IP address of your cloud VM on port `8080`.
+- [X] You can log in with the admin user credentials you configured and navigate WordPress.
+- [X] After a restart of the setup, the configured data is still available and is not deleted or overwritten.
+- [X] The service containers restart as soon as an error terminates the container.
