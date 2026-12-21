@@ -14,7 +14,8 @@ This guide covers daily operations using Windows PowerShell (via Docker Context)
 | `docker context use default` | Switches the CLI back to your local machine. |
 | `docker network create internal_network` | Creates the external bridge network required by `docker-compose.yml`. |
 | `docker -c V-Server network ls`| Shows active network in Docker Context|
-| `docker compose up -d` | Reads local `docker-compose.yml` + `.env` and starts `db` and `wordpress` in detached mode on the VPS. |
+| `docker compose up -d`| Reads local `docker-compose.yml` + `.env` and starts `db` and `wordpress` in detached mode on the VPS. |
+| `docker -c V-Server compose up -d --build --remove-orphans` | Builds container new after changes and removes old one|
 | `docker compose down` | Stops and removes the containers while preserving named volumes (`mariadb_daten`, `wordpress_daten`). |
 | `docker compose -f "C:\path\to\your\wordpress\docker-compose.yml" down`| Stops and delets container as well as your corresponding network but your data will be safed|
 | `docker compose -p wordpress stop`| Stops container from another directory|
@@ -24,7 +25,7 @@ This guide covers daily operations using Windows PowerShell (via Docker Context)
 | `docker -c V-Server image list --format "table {{.ID}}\t{{.Repository}}\t{{.Tag}}\t{{.Size}}"`| Table specifies which fields you want to see its output.|
 | `docker -c V-Server inspect -f "Status: {{.State.Status}} \| Restarts: {{.RestartCount}}" wordpress db`| Status: running / Restarts: 0|
 | `docker -c V-Server exec wordpress pkill -15 httpd` |Test-kill - wordpress|
-| `docker exec db kill -15 1`|Test-kill - db|
+| `docker -c V-Server exec db kill -15 1`|Test-kill - db|
 
 
 ## Nginx & Firewall Commands (On the Linux VPS)
