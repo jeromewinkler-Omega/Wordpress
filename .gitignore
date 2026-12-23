@@ -1,0 +1,13 @@
+
+#Private directory
+secrets/
+# Log files
+*.log
+
+.env
+*.env*
+!example.env
+.idea
+.venv
+
+

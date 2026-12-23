@@ -1,0 +1,54 @@
+name: wordpress
+services:
+  db:
+    image: mariadb:11.8
+    container_name: db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-YourMariaDbPassword123!}
+      MARIADB_DATABASE: ${WP_DB_NAME:-db}
+      MARIADB_USER: ${WP_DB_USER:-User}
+      MARIADB_PASSWORD: ${WP_DB_PASSWORD:-YourWordPressPassword123!}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD" , "healthcheck.sh" , "--connect" , "--innodb_initialized"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - internal_network
+  wordpress:
+    image: wordpress:7.2-apache
+    container_name: wordpress
+    restart: unless-stopped
+    ports:
+      - "${WP_PORT:-8080}:${PORT:-80}"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_PORT_NUMBER: 3306
+      WORDPRESS_DB_NAME: ${WP_DB_NAME:-db}
+      WORDPRESS_DB_USER: ${WP_DB_USER:-User}
+      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD:-YourWordPressPassword123!}
+      WORDPRESS_AUTO_UPDATE_LEVEL: minor
+    volumes:
+      - wordpress_data:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - internal_network
+volumes:
+  db_data:
+    driver: local
+  wordpress_data:
+    driver: local
+networks:
+  internal_network:
+    external: true
+
+
+
+
+
