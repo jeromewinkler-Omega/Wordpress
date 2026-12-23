@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-# Bitnami WordPress & MariaDB via Docker Context
+# WordPress & MariaDB via Docker Context
 
 This project deploys a production-ready **Official WordPress (`7.2-apache`)** instance paired with a **MariaDB (`11.8`)** database onto a remote Virtual Private Server (VPS) using Docker Compose and **Docker Context**. Instead of manually copying configuration files to the remote server, all containers and volumes are orchestrated directly from a local Windows PowerShell environment over SSH and optionally exposed via an Nginx reverse proxy.
 
